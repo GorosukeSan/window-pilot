@@ -47,7 +47,8 @@ try {
 
     $expected = ((Get-Content -LiteralPath $hashFile -TotalCount 1) -split '\s+')[0]
     if ($expected -notmatch '^[0-9a-fA-F]{64}$') { throw "Not a SHA-256 file: $hashFile" }
-    $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+    # Get-FileHash is missing in Windows PowerShell when a PowerShell 7 session started it through another program.
+    $actual = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($zip))).Replace('-', '')
     if ($actual -ne $expected) { throw "The SHA-256 of the zip does not match. Expected $expected, got $actual. Nothing was installed." }
 
     $files = Join-Path $work 'files'

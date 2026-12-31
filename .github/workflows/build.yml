@@ -13,8 +13,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - name: Build
@@ -28,7 +28,7 @@ jobs:
         run: |
           ./scripts/setup.ps1 -ZipPath (Get-Item dist/*.zip).FullName -Dest "$env:RUNNER_TEMP/installed"
           & "$env:RUNNER_TEMP/installed/window-pilot.exe" --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: window-pilot
           path: dist/
