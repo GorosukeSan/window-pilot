@@ -28,6 +28,11 @@ jobs:
         run: |
           ./scripts/setup.ps1 -ZipPath (Get-Item dist/*.zip).FullName -Dest "$env:RUNNER_TEMP/installed"
           & "$env:RUNNER_TEMP/installed/window-pilot.exe" --version
+      - name: Install with Windows PowerShell, started by another program
+        run: |
+          python -c "import subprocess, sys; sys.exit(subprocess.call(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/setup.ps1', *sys.argv[1:]]))" -ZipPath (Get-Item dist/*.zip).FullName -Dest "$env:RUNNER_TEMP/installed-5"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP/installed-5/window-pilot.exe" --version
       - uses: actions/upload-artifact@v7
         with:
           name: window-pilot

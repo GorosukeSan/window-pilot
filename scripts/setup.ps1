@@ -47,12 +47,13 @@ try {
 
     $expected = ((Get-Content -LiteralPath $hashFile -TotalCount 1) -split '\s+')[0]
     if ($expected -notmatch '^[0-9a-fA-F]{64}$') { throw "Not a SHA-256 file: $hashFile" }
-    # Get-FileHash is missing in Windows PowerShell when a PowerShell 7 session started it through another program.
+    # The cmdlets for hashes and archives fail in Windows PowerShell when a PowerShell 7 session started it through another program.
     $actual = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($zip))).Replace('-', '')
     if ($actual -ne $expected) { throw "The SHA-256 of the zip does not match. Expected $expected, got $actual. Nothing was installed." }
 
     $files = Join-Path $work 'files'
-    Expand-Archive -LiteralPath $zip -DestinationPath $files
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $files)
     $exe = Join-Path $files 'window-pilot.exe'
     if (-not (Test-Path -LiteralPath $exe)) { throw 'The zip does not contain window-pilot.exe.' }
     $found = (& $exe --version | ConvertFrom-Json).version
