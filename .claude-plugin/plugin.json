@@ -1,0 +1,10 @@
+{
+  "name": "window-pilot",
+  "version": "0.1.0",
+  "description": "Lets Claude read and operate one Windows window at a time: screenshots, UI Automation, background mouse and keyboard, dialogs, waiting.",
+  "author": { "name": "GorosukeSan", "url": "https://github.com/GorosukeSan" },
+  "homepage": "https://github.com/GorosukeSan/window-pilot",
+  "repository": "https://github.com/GorosukeSan/window-pilot",
+  "license": "MIT",
+  "keywords": ["windows", "automation", "screenshot", "ui-automation", "win32"]
+}
